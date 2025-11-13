@@ -15,10 +15,7 @@ export const actions: Actions = {
 		}
 
 		// Find user
-		const result = await query(
-			'SELECT id, password_hash FROM users WHERE email = $1',
-			[email]
-		);
+		const result = await query('SELECT id, password_hash FROM users WHERE email = $1', [email]);
 
 		if (result.rows.length === 0) {
 			return fail(400, { error: 'Invalid email or password' });
@@ -34,10 +31,7 @@ export const actions: Actions = {
 		}
 
 		// Update last login
-		await query(
-			'UPDATE users SET last_login = NOW() WHERE id = $1',
-			[user.id]
-		);
+		await query('UPDATE users SET last_login = NOW() WHERE id = $1', [user.id]);
 
 		// Create session
 		const token = await createSession(user.id);
@@ -45,7 +39,7 @@ export const actions: Actions = {
 		cookies.set('session', token, {
 			path: '/',
 			httpOnly: true,
-			sameSite: 'strict',
+			sameSite: 'lax',
 			secure: process.env.NODE_ENV === 'production',
 			maxAge: 60 * 60 * 8, // 8 hours
 		});

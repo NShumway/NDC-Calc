@@ -53,7 +53,8 @@
 
 						{#if prescription.notes}
 							<div class="notes">
-								<strong>Notes:</strong> {prescription.notes}
+								<strong>Notes:</strong>
+								{prescription.notes}
 							</div>
 						{/if}
 					</div>

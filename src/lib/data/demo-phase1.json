@@ -1,154 +1,254 @@
 {
-  "prescriptions": [
-    {
-      "writtenDescription": "Lisinopril 10mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet by mouth once daily",
-      "daysSupply": 30,
-      "providedNDC": "68180-0513-01"
-    },
-    {
-      "writtenDescription": "Metformin 500mg tablet",
-      "quantity": 60,
-      "sig": "Take 1 tablet twice daily with meals",
-      "daysSupply": 30,
-      "providedNDC": "00093-7214-01"
-    },
-    {
-      "writtenDescription": "Amlodipine 5mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "00378-6381-93"
-    },
-    {
-      "writtenDescription": "Atorvastatin 20mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily at bedtime",
-      "daysSupply": 30,
-      "providedNDC": "00093-7303-56"
-    },
-    {
-      "writtenDescription": "Omeprazole 20mg capsule",
-      "quantity": 30,
-      "sig": "Take 1 capsule daily before breakfast",
-      "daysSupply": 30,
-      "providedNDC": "65862-0160-30"
-    },
-    {
-      "writtenDescription": "Losartan 50mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet once daily",
-      "daysSupply": 30,
-      "providedNDC": "00378-0124-93"
-    },
-    {
-      "writtenDescription": "Levothyroxine 50mcg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet every morning on empty stomach",
-      "daysSupply": 30,
-      "providedNDC": "00378-1805-01"
-    },
-    {
-      "writtenDescription": "Gabapentin 300mg capsule",
-      "quantity": 90,
-      "sig": "Take 1 capsule three times daily",
-      "daysSupply": 30,
-      "providedNDC": "00172-2292-60"
-    },
-    {
-      "writtenDescription": "Pantoprazole 40mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "00093-5205-56"
-    },
-    {
-      "writtenDescription": "Sertraline 50mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "00378-4330-93"
-    },
-    {
-      "writtenDescription": "Lisinopril 10mg tablet",
-      "quantity": 90,
-      "sig": "Take 1 tablet once daily",
-      "daysSupply": 90,
-      "providedNDC": "69238-1640-01",
-      "note": "Near match - different manufacturer (Amneal vs Accord)"
-    },
-    {
-      "writtenDescription": "Metformin 500mg tablet",
-      "quantity": 60,
-      "sig": "Take 1 tablet twice daily",
-      "daysSupply": 30,
-      "providedNDC": "55111-0174-60",
-      "note": "Near match - different manufacturer"
-    },
-    {
-      "writtenDescription": "Amlodipine 5mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "31722-0700-30",
-      "note": "Near match - different manufacturer"
-    },
-    {
-      "writtenDescription": "Atorvastatin 20mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "69097-0845-30",
-      "note": "Near match - different manufacturer"
-    },
-    {
-      "writtenDescription": "Losartan 50mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "00093-7365-56",
-      "note": "Near match - different manufacturer"
-    },
-    {
-      "writtenDescription": "Lisinopril 10mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "00378-6381-93",
-      "note": "MISMATCH - provided NDC is for Amlodipine, not Lisinopril"
-    },
-    {
-      "writtenDescription": "Metformin 500mg tablet",
-      "quantity": 60,
-      "sig": "Take 1 tablet twice daily",
-      "daysSupply": 30,
-      "providedNDC": "68180-0513-01",
-      "note": "MISMATCH - provided NDC is for Lisinopril, not Metformin"
-    },
-    {
-      "writtenDescription": "Atorvastatin 20mg tablet",
-      "quantity": 30,
-      "sig": "Take 1 tablet daily",
-      "daysSupply": 30,
-      "providedNDC": "00378-1805-01",
-      "note": "MISMATCH - provided NDC is for Levothyroxine, not Atorvastatin"
-    },
-    {
-      "writtenDescription": "Omeprazole 20mg capsule",
-      "quantity": 30,
-      "sig": "Take 1 capsule daily",
-      "daysSupply": 30,
-      "providedNDC": "00378-4330-93",
-      "note": "MISMATCH - provided NDC is for Sertraline, not Omeprazole"
-    },
-    {
-      "writtenDescription": "Gabapentin 300mg capsule",
-      "quantity": 90,
-      "sig": "Take 1 capsule three times daily",
-      "daysSupply": 30,
-      "providedNDC": "00093-5205-56",
-      "note": "MISMATCH - provided NDC is for Pantoprazole, not Gabapentin"
-    }
-  ]
+	"prescriptions": [
+		{
+			"writtenDescription": "Metformin Hydrochloride 500mg tablet",
+			"quantity": 60,
+			"sig": "Take 1 tablet twice daily with meals",
+			"daysSupply": 30,
+			"providedNDC": "42291-824",
+			"writtenDate": "20251015",
+			"refillsAuthorized": 5,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Atorvastatin Calcium 20mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily at bedtime",
+			"daysSupply": 30,
+			"providedNDC": "68071-3882",
+			"writtenDate": "20251020",
+			"refillsAuthorized": 11,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Omeprazole 20mg capsule",
+			"quantity": 30,
+			"sig": "Take 1 capsule daily before breakfast",
+			"daysSupply": 30,
+			"providedNDC": "71205-157",
+			"writtenDate": "20251018",
+			"refillsAuthorized": 3,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Losartan Potassium 50mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet once daily",
+			"daysSupply": 30,
+			"providedNDC": "57451-1211",
+			"writtenDate": "20251022",
+			"refillsAuthorized": 6,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Gabapentin 300mg capsule",
+			"quantity": 90,
+			"sig": "Take 1 capsule three times daily",
+			"daysSupply": 30,
+			"providedNDC": "71335-2381",
+			"writtenDate": "20251025",
+			"refillsAuthorized": 2,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Sertraline Hydrochloride 50mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "65977-0056",
+			"writtenDate": "20251028",
+			"refillsAuthorized": 5,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Levothyroxine Sodium 50mcg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet every morning on empty stomach",
+			"daysSupply": 30,
+			"providedNDC": "68513-7149",
+			"writtenDate": "20251030",
+			"refillsAuthorized": 11,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Pantoprazole Sodium 40mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "72189-514",
+			"writtenDate": "20251101",
+			"refillsAuthorized": 5,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Metformin 500mg tablet",
+			"quantity": 60,
+			"sig": "Take 1 tablet twice daily",
+			"daysSupply": 30,
+			"providedNDC": "42806-633",
+			"writtenDate": "20251016",
+			"refillsAuthorized": 3,
+			"note": "Partial match - missing salt form in written"
+		},
+		{
+			"writtenDescription": "Atorvastatin 20mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "70710-1772",
+			"writtenDate": "20251019",
+			"refillsAuthorized": 5,
+			"note": "Partial match - missing salt form in written"
+		},
+		{
+			"writtenDescription": "Losartan 50mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "51655-791",
+			"writtenDate": "20251021",
+			"refillsAuthorized": 6,
+			"note": "Partial match - missing salt form in written"
+		},
+		{
+			"writtenDescription": "Gabapentin capsule",
+			"quantity": 90,
+			"sig": "Take 1 capsule three times daily",
+			"daysSupply": 30,
+			"providedNDC": "72888-104",
+			"writtenDate": "20251023",
+			"refillsAuthorized": 2,
+			"note": "Partial match - missing dosage in written"
+		},
+		{
+			"writtenDescription": "Sertraline 50mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "68180-986",
+			"writtenDate": "20251026",
+			"refillsAuthorized": 5,
+			"note": "Partial match - missing salt form in written"
+		},
+		{
+			"writtenDescription": "Omeprazole capsule",
+			"quantity": 30,
+			"sig": "Take 1 capsule daily",
+			"daysSupply": 30,
+			"providedNDC": "68382-411",
+			"writtenDate": "20251029",
+			"refillsAuthorized": 3,
+			"note": "Partial match - missing dosage in written"
+		},
+		{
+			"writtenDescription": "Pantoprazole 40mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "65862-559",
+			"writtenDate": "20251102",
+			"refillsAuthorized": 5,
+			"note": "Partial match - missing salt form in written"
+		},
+		{
+			"writtenDescription": "Losartan Potassium 50mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "65977-0056",
+			"writtenDate": "20251017",
+			"refillsAuthorized": 6,
+			"note": "MISMATCH - provided NDC is for Sertraline, not Losartan"
+		},
+		{
+			"writtenDescription": "Metformin Hydrochloride 500mg tablet",
+			"quantity": 60,
+			"sig": "Take 1 tablet twice daily",
+			"daysSupply": 30,
+			"providedNDC": "71335-2381",
+			"writtenDate": "20251024",
+			"refillsAuthorized": 5,
+			"note": "MISMATCH - provided NDC is for Gabapentin, not Metformin"
+		},
+		{
+			"writtenDescription": "Atorvastatin Calcium 20mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "68513-7149",
+			"writtenDate": "20251027",
+			"refillsAuthorized": 11,
+			"note": "MISMATCH - provided NDC is for Levothyroxine, not Atorvastatin"
+		},
+		{
+			"writtenDescription": "Omeprazole 20mg capsule",
+			"quantity": 30,
+			"sig": "Take 1 capsule daily",
+			"daysSupply": 30,
+			"providedNDC": "68180-986",
+			"writtenDate": "20251031",
+			"refillsAuthorized": 3,
+			"note": "MISMATCH - provided NDC is for Sertraline, not Omeprazole"
+		},
+		{
+			"writtenDescription": "Gabapentin 300mg capsule",
+			"quantity": 90,
+			"sig": "Take 1 capsule three times daily",
+			"daysSupply": 30,
+			"providedNDC": "71288-600",
+			"writtenDate": "20251103",
+			"refillsAuthorized": 2,
+			"note": "MISMATCH - provided NDC is for Pantoprazole, not Gabapentin"
+		},
+		{
+			"writtenDescription": "Lisinopril 10mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily",
+			"daysSupply": 30,
+			"providedNDC": "69097-827",
+			"refillsAuthorized": 3,
+			"writtenDate": null,
+			"note": "CRITICAL - Missing written date"
+		},
+		{
+			"writtenDescription": "Amlodipine Besylate 5mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet once daily",
+			"daysSupply": 30,
+			"providedNDC": "65862-166",
+			"writtenDate": "20251101",
+			"refillsAuthorized": null,
+			"note": "CRITICAL - Missing refills authorized"
+		},
+		{
+			"writtenDescription": "Hydrochlorothiazide 25mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet daily in the morning",
+			"daysSupply": 30,
+			"providedNDC": "65862-128",
+			"writtenDate": null,
+			"refillsAuthorized": null,
+			"note": "CRITICAL - Missing both written date and refills authorized"
+		},
+		{
+			"writtenDescription": "Simvastatin 20mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet once daily at bedtime",
+			"daysSupply": 30,
+			"providedNDC": "82009-014",
+			"writtenDate": "20251104",
+			"refillsAuthorized": 11,
+			"note": "Perfect match - exact FDA name"
+		},
+		{
+			"writtenDescription": "Lisinopril 20mg tablet",
+			"quantity": 30,
+			"sig": "Take 1 tablet once daily",
+			"daysSupply": 30,
+			"providedNDC": "55154-2128",
+			"writtenDate": "20251105",
+			"refillsAuthorized": 6,
+			"note": "Perfect match - exact FDA name"
+		}
+	]
 }

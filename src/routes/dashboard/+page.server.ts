@@ -30,9 +30,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
 		[user.id]
 	);
 
-	const archivedResult = await query(
+	const rejectedResult = await query(
 		`SELECT COUNT(*) as count FROM prescriptions
-		 WHERE user_id = $1 AND status = 'archived'`,
+		 WHERE user_id = $1 AND status = 'rejected'`,
 		[user.id]
 	);
 
@@ -41,7 +41,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
 		stats: {
 			pending: parseInt(pendingResult.rows[0].count),
 			autoApproved: parseInt(autoApprovedResult.rows[0].count),
-			archived: parseInt(archivedResult.rows[0].count),
+			archived: parseInt(rejectedResult.rows[0].count),
 		},
 	};
 };

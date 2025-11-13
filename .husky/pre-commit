@@ -1,0 +1,19 @@
+# Run prettier format check
+npm run format:check || {
+	echo "❌ Prettier format check failed. Run 'npm run format' to fix formatting issues."
+	exit 1
+}
+
+# Run TypeScript type check
+npm run typecheck || {
+	echo "❌ TypeScript type check failed. Fix type errors before committing."
+	exit 1
+}
+
+# Run tests
+npm test || {
+	echo "❌ Tests failed. Fix failing tests before committing."
+	exit 1
+}
+
+echo "✅ All pre-commit checks passed!"

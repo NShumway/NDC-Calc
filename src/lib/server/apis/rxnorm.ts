@@ -1,7 +1,7 @@
+import { query } from '../db/database';
+
 const RXNORM_API_BASE = 'https://rxnav.nlm.nih.gov/REST';
 const CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
-
-const cache = new Map<string, { data: any; timestamp: number }>();
 
 interface RxConcept {
 	rxcui: string;
@@ -27,11 +27,23 @@ interface RxNormResponse {
 }
 
 export async function searchDrug(drugName: string): Promise<RxConcept | null> {
-	// Check cache
-	const cacheKey = `drug:${drugName.toLowerCase()}`;
-	const cached = cache.get(cacheKey);
-	if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
-		return cached.data;
+	const normalizedName = drugName.toLowerCase();
+
+	// Check database cache first
+	const cached = await query(
+		'SELECT rxcui, normalized_name, fetched_at FROM rxnorm_cache WHERE drug_name = $1',
+		[normalizedName]
+	);
+
+	if (cached.rows.length > 0) {
+		const { rxcui, normalized_name, fetched_at } = cached.rows[0];
+		const age = Date.now() - new Date(fetched_at).getTime();
+
+		// If cache is fresh (< 24 hours) and has data, use it
+		if (age < CACHE_TTL && rxcui && normalized_name) {
+			return { rxcui, name: normalized_name };
+		}
+		// If stale or empty, continue to fetch fresh data
 	}
 
 	try {
@@ -42,7 +54,12 @@ export async function searchDrug(drugName: string): Promise<RxConcept | null> {
 		const data: RxNormResponse = await response.json();
 
 		if (!data.approximateGroup?.candidate || data.approximateGroup.candidate.length === 0) {
-			cache.set(cacheKey, { data: null, timestamp: Date.now() });
+			// Store null result to avoid repeated failed lookups
+			await query(
+				`INSERT INTO rxnorm_cache (drug_name, rxcui, normalized_name) VALUES ($1, $2, $3)
+				 ON CONFLICT (drug_name) DO UPDATE SET rxcui = $2, normalized_name = $3, fetched_at = NOW()`,
+				[normalizedName, '', '']
+			);
 			return null;
 		}
 
@@ -52,7 +69,13 @@ export async function searchDrug(drugName: string): Promise<RxConcept | null> {
 			name: concept.name,
 		};
 
-		cache.set(cacheKey, { data: result, timestamp: Date.now() });
+		// Store in database cache
+		await query(
+			`INSERT INTO rxnorm_cache (drug_name, rxcui, normalized_name) VALUES ($1, $2, $3)
+			 ON CONFLICT (drug_name) DO UPDATE SET rxcui = $2, normalized_name = $3, fetched_at = NOW()`,
+			[normalizedName, result.rxcui, result.name]
+		);
+
 		return result;
 	} catch (error) {
 		console.error('RxNorm API request failed:', error);
@@ -61,18 +84,11 @@ export async function searchDrug(drugName: string): Promise<RxConcept | null> {
 }
 
 export async function getRxCUIDetails(rxcui: string) {
-	const cacheKey = `rxcui:${rxcui}`;
-	const cached = cache.get(cacheKey);
-	if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
-		return cached.data;
-	}
-
 	try {
 		const url = `${RXNORM_API_BASE}/rxcui/${rxcui}/allProperties.json?prop=all`;
 		const response = await fetch(url);
 		const data = await response.json();
 
-		cache.set(cacheKey, { data, timestamp: Date.now() });
 		return data;
 	} catch (error) {
 		console.error('RxNorm details fetch failed:', error);

@@ -29,9 +29,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
 		[user.id]
 	);
 
-	const prescriptions = result.rows.map(row => ({
+	const prescriptions = result.rows.map((row) => ({
 		...row,
-		comparison_notes: row.comparison_notes || []
+		comparison_notes: row.comparison_notes || [],
 	}));
 
 	return {

@@ -1,6 +1,7 @@
 # NDC Validation & Quantity Calculator - Product Requirements Document
 
 ## Project Overview
+
 **Organization:** Foundation Health
 **Project:** NDC Validation & Quantity Calculator
 **Version:** 2.0 (Revised based on pharmacy workflow research)
@@ -46,12 +47,14 @@ Electronic prescriptions (e-prescriptions) following the NCPDP SCRIPT standard f
 ## Success Metrics
 
 ### Primary KPIs
+
 - **NDC Validation Accuracy**: 95%+ correct identification of active vs obsolete NDCs
 - **Claim Rejection Reduction**: 50% reduction in NDC-related claim rejections
 - **Time Savings**: Reduce average resolution time from 6 minutes to <2 minutes per problematic prescription
 - **User Satisfaction**: 4.5/5 or higher in pilot testing
 
 ### Secondary Metrics
+
 - Number of prescriptions validated per day
 - Percentage of prescriptions flagged for review
 - Most common NDC issues identified
@@ -64,11 +67,13 @@ Electronic prescriptions (e-prescriptions) following the NCPDP SCRIPT standard f
 ### Primary Users
 
 **Pharmacy Technicians**
+
 - **Need**: Quickly validate incoming e-prescription NDCs
 - **Pain Point**: Manually checking if NDCs are active and match drug descriptions
 - **Goal**: Identify problem prescriptions before they cause downstream issues
 
 **Pharmacists**
+
 - **Need**: Find correct alternative NDCs when e-prescription NDC is invalid
 - **Pain Point**: Searching through databases to find active replacements
 - **Goal**: Fill prescriptions accurately without delays or claim rejections
@@ -76,6 +81,7 @@ Electronic prescriptions (e-prescriptions) following the NCPDP SCRIPT standard f
 ### Secondary Users
 
 **Healthcare Administrators**
+
 - **Need**: Monitor prescription quality and identify systemic issues
 - **Pain Point**: No visibility into frequency and types of NDC problems
 - **Goal**: Track metrics for quality improvement and prescriber education
@@ -129,6 +135,7 @@ Electronic prescriptions (e-prescriptions) following the NCPDP SCRIPT standard f
    - View personal activity statistics
 
 3. **Batch Processing Flow**
+
    ```
    Load Demo/Upload Batch → System Validates All → View Results →
    Filter by Status → Review Individual Prescriptions →
@@ -144,6 +151,7 @@ Electronic prescriptions (e-prescriptions) following the NCPDP SCRIPT standard f
 ### Prescription Review States
 
 **Auto-Approved ✓**
+
 - Perfect NDC match
 - No DAW restrictions
 - No controlled substance
@@ -151,6 +159,7 @@ Electronic prescriptions (e-prescriptions) following the NCPDP SCRIPT standard f
 - Automatically archived with approval status
 
 **Manual Review Required ⚠️**
+
 - Any NDC mismatch
 - All controlled substances (even perfect matches)
 - All compound prescriptions
@@ -169,11 +178,13 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 ### 2. Compound Medications
 
 **Characteristics:**
+
 - Use special NDC: `99999-9999-99` (compound indicator)
 - Include list of ingredient NDCs with quantities
 - Each ingredient validated individually
 
 **Handling:**
+
 - Always route to manual review (cannot auto-approve)
 - Validate each ingredient NDC for active/obsolete status
 - Display ingredient-level validation results
@@ -185,11 +196,13 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 ### 3. Controlled Substances (DEA Scheduled)
 
 **Characteristics:**
+
 - Have normal NDCs (linked to DEA schedule in database)
 - Schedule I-V classification (II most restricted)
 - Strict refill rules based on schedule
 
 **Handling:**
+
 - **Always require manual review** (even on perfect NDC match)
 - Display DEA schedule prominently
 - Show refill restrictions
@@ -199,6 +212,7 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 - UI Badge: 🔒 CONTROLLED SUBSTANCE - Schedule [II/III/IV/V]
 
 **Refill Violations:**
+
 - Schedule II with any refill = CRITICAL error
 - Any schedule with refills > 5 = WARNING
 - Refill count exceeds authorized = WARNING
@@ -207,29 +221,31 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 
 **NCPDP Standard Codes:**
 
-| Code | Meaning | Substitution? |
-|------|---------|---------------|
-| 0 | No product selection indicated | Allowed |
-| 1 | **Substitution NOT allowed by prescriber** | **NOT Allowed** |
-| 2 | Patient requested product | Allowed |
-| 3 | Pharmacist selected product | Allowed |
-| 4 | Generic not in stock | Allowed |
-| 5 | Brand dispensed as generic | Allowed |
-| 6 | Override | Allowed |
-| 7 | **Brand mandated by law** | **NOT Allowed** |
-| 8 | Generic not available in marketplace | Allowed |
-| 9 | Other | Allowed |
-| A | Multi-payer brand/reference conflict | Allowed |
+| Code | Meaning                                    | Substitution?   |
+| ---- | ------------------------------------------ | --------------- |
+| 0    | No product selection indicated             | Allowed         |
+| 1    | **Substitution NOT allowed by prescriber** | **NOT Allowed** |
+| 2    | Patient requested product                  | Allowed         |
+| 3    | Pharmacist selected product                | Allowed         |
+| 4    | Generic not in stock                       | Allowed         |
+| 5    | Brand dispensed as generic                 | Allowed         |
+| 6    | Override                                   | Allowed         |
+| 7    | **Brand mandated by law**                  | **NOT Allowed** |
+| 8    | Generic not available in marketplace       | Allowed         |
+| 9    | Other                                      | Allowed         |
+| A    | Multi-payer brand/reference conflict       | Allowed         |
 
 **Impact on Validation:**
 
 **DAW 1 or DAW 7:**
+
 - ONLY exact NDC match is acceptable
 - Any mismatch = CRITICAL error
 - Even AB-rated therapeutic equivalents are rejected
 - Must contact prescriber for new prescription if NDC doesn't match
 
 **DAW 0, 2-6, 8-9, A:**
+
 - AB-rated therapeutic equivalents acceptable
 - Brand vs generic substitution allowed (with pharmacist review)
 - Different manufacturers allowed if AB-rated
@@ -237,11 +253,13 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 ### 5. Refill Tracking
 
 **NCPDP Fields:**
+
 - **Fill Number**: "00" = new prescription, "01"-"99" = refill number
 - **Refills Authorized**: 0-99 (prescriber authorization count)
 - **Prescription Origin**: 1=written, 2=telephone, 3=electronic, 4=fax
 
 **Validation Rules:**
+
 - Flag if fillNumber > refillsAuthorized
 - Cross-check controlled substance refill rules
 - Display refill status in prescription details
@@ -253,11 +271,13 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 ### Match Status Types
 
 **Perfect Match ✓**
+
 - Calculated NDC exactly matches provided NDC
 - All details align (drug, strength, form, manufacturer)
 - Action: Auto-approve (unless controlled substance or compound)
 
 **Near Match 🟡**
+
 - Same drug, strength, and form
 - Different manufacturer
 - FDA AB-rated therapeutic equivalents
@@ -265,6 +285,7 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 - Action: Manual review (warning level)
 
 **Partial Match 🟡**
+
 - Same active ingredient and strength
 - Brand vs generic (AB-rated)
 - Different package sizes
@@ -272,6 +293,7 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 - Action: Manual review (warning level)
 
 **Mismatch 🔴**
+
 - Different drugs entirely
 - Different strengths or forms
 - Not therapeutically equivalent
@@ -279,6 +301,7 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 - Action: Manual review (critical level)
 
 **Invalid/Obsolete NDC 🔴**
+
 - Provided NDC not found in FDA database
 - NDC discontinued/obsolete
 - NDC format invalid
@@ -287,20 +310,24 @@ Normal medications with single NDC codes. Validated through FDA NDC Directory an
 ### Severity Indicators
 
 **🟢 Valid (Auto-Approved)**
+
 - Perfect match, no restrictions
 - No manual review needed
 
 **🟦 Info (Manual Review - Routine)**
+
 - Compound prescriptions with all valid ingredients
 - Minor formatting issues (auto-correctable)
 
 **🟡 Warning (Manual Review - Attention)**
+
 - Near match (different manufacturer, AB-rated)
 - Partial match (brand vs generic, AB-rated)
 - Controlled substances with perfect match
 - Refill count approaching limit
 
 **🔴 Critical (Manual Review - Urgent)**
+
 - DAW 1/7 violation (substitution not allowed)
 - Complete drug mismatch
 - Obsolete/invalid NDC
@@ -351,6 +378,7 @@ Decision Tree:
 ### P0 (Must Have)
 
 #### 1. User Authentication
+
 - User sign up with email and password
 - Secure login with session management
 - Password hashing (bcrypt)
@@ -359,6 +387,7 @@ Decision Tree:
 - Session timeout after reasonable period
 
 #### 2. NDC Validation
+
 - Accept NDC input (10, 11, or 12 digit formats)
 - Query FDA NDC Directory to check status (active, obsolete, invalid)
 - Display NDC status, drug name, strength, dosage form, manufacturer
@@ -367,6 +396,7 @@ Decision Tree:
 - Look up DEA schedule if controlled substance
 
 #### 3. NDC-Description Reconciliation
+
 - Accept both drug description AND NDC from e-prescription
 - Perform bidirectional lookup:
   - Description → calculated NDC (via RxNorm + FDA)
@@ -376,6 +406,7 @@ Decision Tree:
 - Check FDA Orange Book for AB-rating (therapeutic equivalence)
 
 #### 4. Compound Prescription Handling
+
 - Recognize compound indicator NDC (99999-9999-99)
 - Accept list of ingredient NDCs with quantities
 - Validate each ingredient NDC individually
@@ -384,6 +415,7 @@ Decision Tree:
 - Always route to manual review (cannot auto-approve)
 
 #### 5. Controlled Substance Detection and Handling
+
 - Identify controlled substances via DEA schedule lookup
 - Display DEA schedule (II, III, IV, V) prominently
 - **Always route to manual review** (even if perfect NDC match)
@@ -394,6 +426,7 @@ Decision Tree:
 - Flag illegal Schedule II refill attempts as CRITICAL
 
 #### 6. DAW Code Validation
+
 - Parse DAW code from prescription (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A)
 - Display DAW meaning in plain language
 - Apply substitution rules:
@@ -403,6 +436,7 @@ Decision Tree:
 - Show pharmacist considerations based on DAW code
 
 #### 7. Refill Tracking and Validation
+
 - Parse fill number ("00" = new, "01"-"99" = refill)
 - Parse refills authorized (0-99)
 - Validate refill count doesn't exceed authorization
@@ -411,6 +445,7 @@ Decision Tree:
 - Flag refill violations as WARNING or CRITICAL
 
 #### 8. Auto-Approval Logic
+
 - Implement decision tree (see "Auto-Approval vs Manual Review Logic" section)
 - Auto-approve only if:
   - Perfect NDC match
@@ -421,6 +456,7 @@ Decision Tree:
 - All other cases route to manual review
 
 #### 9. Manual Review Interface
+
 - Display prescriptions requiring review with severity badges
 - Show side-by-side comparison:
   - Left: Written description → calculated NDC + details
@@ -438,6 +474,7 @@ Decision Tree:
 - Navigate between prescriptions (previous/next)
 
 #### 10. Archive System
+
 - **Archive, never delete** reviewed prescriptions
 - Store full audit trail:
   - User ID and name
@@ -451,6 +488,7 @@ Decision Tree:
 - View full details of past decisions
 
 #### 11. Batch Processing
+
 - Load demo data (JSON) for testing/training
 - Process 100 prescriptions simultaneously
 - Display summary statistics:
@@ -462,6 +500,7 @@ Decision Tree:
 - Click into individual prescriptions for review
 
 #### 12. Quantity Calculator
+
 - Parse SIG (prescribing instructions) to extract dosing frequency
 - Support standard pharmacy abbreviations (qd, bid, tid, qid, etc.)
 - Calculate total quantity needed: dosing × days' supply
@@ -470,6 +509,7 @@ Decision Tree:
 - Warn if package size is wasteful (much larger than needed)
 
 #### 13. NDC Format Validator
+
 - Accept NDC in any format (10, 11, or 12 digits)
 - Convert to standard 5-4-2 format with leading zeros
 - Validate segmentation is correct
@@ -479,17 +519,20 @@ Decision Tree:
 ### P1 (Should Have - Future Phase)
 
 #### 14. Audit Logging Export
+
 - Export audit logs to CSV
 - Date range filtering
 - Include all prescription details and decisions
 
 #### 15. Personal Analytics Dashboard
+
 - Display user's validation statistics
 - Show time spent on reviews
 - Track most common issues encountered
 - Show auto-approval vs manual review ratios
 
 #### 16. Batch Upload from CSV
+
 - Upload prescription batch from CSV file
 - Map CSV columns to prescription fields
 - Validate format before processing
@@ -497,12 +540,14 @@ Decision Tree:
 ### P2 (Nice to Have - Future Enhancements)
 
 #### 17. Advanced RxNorm Integration
+
 - Use RxNorm for fuzzy drug name matching
 - Handle spelling variations intelligently
 - Suggest alternatives for unrecognized drug names
 - Enhanced brand/generic relationship mapping
 
 #### 18. Demo Data Variations
+
 - Generate multiple demo batch templates
 - Customize demo data by specialty (cardiology, psychiatry, etc.)
 - Difficulty levels (basic, intermediate, advanced edge cases)
@@ -598,6 +643,7 @@ The following are **explicitly excluded** from the initial release:
 ### Core Workflows
 
 #### Workflow 1: Single Prescription Validation
+
 ```
 1. User enters e-prescription data (drug description, NDC, quantity, SIG, days supply)
 2. System validates NDC and checks against drug description
@@ -611,6 +657,7 @@ The following are **explicitly excluded** from the initial release:
 ```
 
 #### Workflow 2: NDC Lookup
+
 ```
 1. User enters drug name, strength, dosage form
 2. System normalizes drug name via RxNorm
@@ -621,6 +668,7 @@ The following are **explicitly excluded** from the initial release:
 ```
 
 #### Workflow 3: Batch Validation
+
 ```
 1. User pastes list of NDCs (from daily prescription queue)
 2. System validates all NDCs
@@ -656,6 +704,7 @@ The following are **explicitly excluded** from the initial release:
 ### User-Facing Disclaimers
 
 **Primary Disclaimer** (displayed prominently):
+
 ```
 IMPORTANT: This tool provides calculation and validation assistance
 based on FDA and RxNorm databases. All results must be verified by
@@ -684,6 +733,7 @@ responsibility of the pharmacist.
 ## Implementation Phases
 
 ### Phase 1: Core Validation (Weeks 1-3)
+
 - Single NDC validation
 - NDC status checking (active/obsolete)
 - NDC format validator
@@ -691,6 +741,7 @@ responsibility of the pharmacist.
 - FDA API integration
 
 ### Phase 2: Lookup & Calculation (Weeks 4-5)
+
 - Drug name lookup (find NDCs by name)
 - RxNorm integration for normalization
 - Quantity calculator
@@ -698,6 +749,7 @@ responsibility of the pharmacist.
 - Enhanced UI with results display
 
 ### Phase 3: Batch & Reporting (Weeks 6-7)
+
 - Batch validation feature
 - Audit logging implementation
 - Basic admin dashboard
@@ -705,6 +757,7 @@ responsibility of the pharmacist.
 - Performance optimization
 
 ### Phase 4: Polish & Deploy (Week 8)
+
 - User acceptance testing
 - Bug fixes and refinements
 - Documentation
@@ -716,6 +769,7 @@ responsibility of the pharmacist.
 ## Success Criteria
 
 ### Launch Criteria
+
 - All P0 requirements implemented and tested
 - Response time <2 seconds for 95% of queries
 - Zero critical bugs in UAT
@@ -723,6 +777,7 @@ responsibility of the pharmacist.
 - Documentation complete
 
 ### Post-Launch
+
 - 50+ prescriptions validated in first week
 - User satisfaction score 4+/5
 - Measurable time savings reported by users
@@ -736,6 +791,7 @@ responsibility of the pharmacist.
 ### Glossary
 
 **Drug & NDC Terms:**
+
 - **NDC**: National Drug Code - unique 10-11 digit identifier for drugs
 - **Representative NDC**: Generic NDC code representing a drug category (often outdated in e-prescriptions)
 - **Obsolete NDC**: NDC for discontinued product or package
@@ -744,6 +800,7 @@ responsibility of the pharmacist.
 - **Orange Book**: FDA publication listing approved drugs and therapeutic equivalence evaluations
 
 **Prescription Standards:**
+
 - **NCPDP SCRIPT**: Electronic prescribing standard for transmitting prescriptions
 - **E-Prescription**: Electronically transmitted prescription (vs paper/phone/fax)
 - **SIG**: Prescribing instructions (from Latin "signatura") - e.g., "Take 1 tablet daily"
@@ -751,6 +808,7 @@ responsibility of the pharmacist.
 - **Fill Number**: "00" for new prescription, "01"-"99" for refills
 
 **Pharmacy Abbreviations:**
+
 - **qd**: Once daily
 - **bid**: Twice daily
 - **tid**: Three times daily
@@ -759,6 +817,7 @@ responsibility of the pharmacist.
 - **po**: By mouth
 
 **Drug Classification:**
+
 - **RxNorm**: Normalized naming system for medications (NIH/NLM)
 - **RxCUI**: RxNorm Concept Unique Identifier
 - **DEA Schedule**: Controlled substance classification (I-V, II most restricted)
@@ -766,6 +825,7 @@ responsibility of the pharmacist.
 - **Compound**: Custom medication prepared by combining multiple ingredients
 
 **System Terms:**
+
 - **Auto-Approve**: System automatically approves perfect matches (non-controlled, non-compound)
 - **Manual Review**: Pharmacist must review and make decision
 - **Archive**: Permanent storage of reviewed prescriptions (never deleted)

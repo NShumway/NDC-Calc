@@ -5,6 +5,7 @@
 	export let data: PageData;
 
 	let loading = false;
+	let clearing = false;
 	let error = '';
 
 	async function loadDemoData() {
@@ -28,6 +29,34 @@
 			console.error(e);
 		} finally {
 			loading = false;
+		}
+	}
+
+	async function clearAllData() {
+		if (!confirm('Are you sure you want to delete all prescriptions? This cannot be undone.')) {
+			return;
+		}
+
+		clearing = true;
+		error = '';
+		try {
+			const response = await fetch('/api/prescriptions/clear', {
+				method: 'POST',
+			});
+
+			const result = await response.json();
+
+			if (result.error) {
+				error = result.error;
+			} else {
+				// Reload page data to show updated counts
+				await invalidateAll();
+			}
+		} catch (e) {
+			error = 'Failed to clear prescriptions';
+			console.error(e);
+		} finally {
+			clearing = false;
 		}
 	}
 
@@ -62,15 +91,18 @@
 				<span class="stat-value">{data.stats.autoApproved}</span>
 			</div>
 
-			{#if data.stats.pending + data.stats.autoApproved === 0}
-				<button on:click={loadDemoData} disabled={loading}>
-					{loading ? 'Loading...' : 'Load Demo Data'}
-				</button>
-			{:else}
-				<button on:click={goToQueue} class="primary">
-					Review Queue
-				</button>
-			{/if}
+			<div class="button-group">
+				{#if data.stats.pending + data.stats.autoApproved === 0}
+					<button on:click={loadDemoData} disabled={loading}>
+						{loading ? 'Loading...' : 'Load Demo Data'}
+					</button>
+				{:else}
+					<button on:click={goToQueue} class="primary"> Review Queue </button>
+					<button on:click={clearAllData} disabled={clearing} class="danger">
+						{clearing ? 'Clearing...' : 'Clear All Data'}
+					</button>
+				{/if}
+			</div>
 		</div>
 
 		<div class="card">
@@ -188,6 +220,25 @@
 
 	button.primary:hover {
 		background: #00a885;
+	}
+
+	button.danger {
+		background: #ff6b6b;
+	}
+
+	button.danger:hover:not(:disabled) {
+		background: #ee5a52;
+	}
+
+	.button-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+
+	.button-group button {
+		margin-top: 0;
 	}
 
 	.logout {

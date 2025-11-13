@@ -1,28 +1,42 @@
 {
-  "name": "ndc-calc",
-  "version": "0.0.1",
-  "private": true,
-  "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "preview": "vite preview",
-    "migrate": "tsx scripts/migrate.ts"
-  },
-  "devDependencies": {
-    "@sveltejs/adapter-auto": "^3.0.0",
-    "@sveltejs/kit": "^2.0.0",
-    "@sveltejs/vite-plugin-svelte": "^4.0.0",
-    "@types/bcrypt": "^5.0.2",
-    "@types/pg": "^8.11.10",
-    "svelte": "^5.0.0",
-    "tsx": "^4.7.1",
-    "typescript": "^5.0.0",
-    "vite": "^5.0.0"
-  },
-  "dependencies": {
-    "bcrypt": "^5.1.1",
-    "dotenv": "^16.4.5",
-    "pg": "^8.11.3"
-  },
-  "type": "module"
+	"name": "ndc-calc",
+	"version": "0.0.1",
+	"private": true,
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"migrate": "tsx scripts/migrate.ts",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:ui": "vitest --ui",
+		"typecheck": "tsc --noEmit",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"lint": "prettier --check . && tsc --noEmit",
+		"prepare": "husky"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-auto": "^3.0.0",
+		"@sveltejs/kit": "^2.0.0",
+		"@sveltejs/vite-plugin-svelte": "^4.0.0",
+		"@types/bcrypt": "^5.0.2",
+		"@types/pg": "^8.11.10",
+		"@vitest/ui": "^4.0.8",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.2.6",
+		"prettier": "^3.6.2",
+		"prettier-plugin-svelte": "^3.4.0",
+		"svelte": "^5.0.0",
+		"tsx": "^4.7.1",
+		"typescript": "^5.0.0",
+		"vite": "^5.0.0",
+		"vitest": "^4.0.8"
+	},
+	"dependencies": {
+		"bcrypt": "^5.1.1",
+		"dotenv": "^16.4.5",
+		"pg": "^8.11.3"
+	},
+	"type": "module"
 }

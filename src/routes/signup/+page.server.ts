@@ -26,10 +26,7 @@ export const actions: Actions = {
 		}
 
 		// Check if email exists
-		const existingUser = await query(
-			'SELECT id FROM users WHERE email = $1',
-			[email]
-		);
+		const existingUser = await query('SELECT id FROM users WHERE email = $1', [email]);
 
 		if (existingUser.rows.length > 0) {
 			return fail(400, { error: 'Email already registered' });
@@ -51,7 +48,7 @@ export const actions: Actions = {
 		cookies.set('session', token, {
 			path: '/',
 			httpOnly: true,
-			sameSite: 'strict',
+			sameSite: 'lax',
 			secure: process.env.NODE_ENV === 'production',
 			maxAge: 60 * 60 * 8, // 8 hours
 		});
